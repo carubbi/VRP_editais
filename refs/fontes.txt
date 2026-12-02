@@ -1,0 +1,48 @@
+ARTIGOS: WEB SEARCH, SCRAPING E EDITAIS DE FOMENTO
+Data do download: 30/11/2026
+
+Conteúdo: seis PDFs integrais, preservados sem edição.
+As três primeiras referências correspondem aos comparativos gerais.
+As três seguintes correspondem aos estudos sobre editais de fomento.
+
+miroyan_2026/miroyan_2026.pdf
+Search Arena: Analyzing Search-Augmented LLMs
+ICLR 2026; arXiv v2, 02/03/2026
+Páginas: 38
+Fonte: https://arxiv.org/pdf/2506.05334v2
+SHA-256: cd4a01f2947e1f6a07598dfa2f60b4ae3ddf3b1f8f31b510c9dacff134cbb43c
+
+huang_2024/huang_2024.pdf
+AutoScraper: A Progressive Understanding Web Agent for Web Scraper Generation
+EMNLP 2024; versão publicada
+Páginas: 19
+Fonte: https://aclanthology.org/2024.emnlp-main.141.pdf
+SHA-256: b86e2a6f54ce405eb093ff5eddcd28ac0ce9becf5452a9e3500fb8e1b44f585f
+
+cohen_2026/cohen_2026.pdf
+Generative AI for Data Scraping
+SSRN; revisão de 17/06/2026, com identificação dos autores
+Páginas: 46
+Fonte: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5353923
+SHA-256: 3f2866526f5a8224add9220852f6587b08f18ffa119c615963dda51143d1f8d2
+
+figueroa-gomez_2025/figueroa-gomez_2025.pdf
+From Text to Decision: A GenAI Framework for Strategic Evaluation of Funding Opportunities
+SN Computer Science 6, 828 (2025); versão publicada
+Páginas: 9
+Fonte: https://link.springer.com/content/pdf/10.1007/s42979-025-04304-7.pdf
+SHA-256: d2cb6e023258cfc90abed32d99551a0264a54f651a79f1eecc537d976b68faa3
+
+rietvelt_2022/rietvelt_2022.pdf
+Extracting information from funding opportunities using state-of-the-art NLP method BERT with minimized data annotation
+Dissertação de mestrado; University of Twente, 2022
+Páginas: 117
+Fonte: https://essay.utwente.nl/fileshare/file/92424/Rietvelt_MA_EEMCS.pdf
+SHA-256: 5b2c54e699d5529c28f6e41341c5cef87dbd5320cc5617633ca5a3efd79d8d89
+
+lima_2026/lima_2026.pdf
+Otimizando a gestão de editais de fomento: um sistema de monitoramento e extração automatizada com IA Generativa
+Repositório WTICIFES; registro de 2026
+Páginas: 7
+Fonte: https://repositorio.wticifes.com.br/bitstreams/9561d381-d42b-4f69-890c-31afa81c5a0d/download
+SHA-256: 3149c7a4490e68417fc056d5ef55698ece955e7ac11e706240a3c8b698532b34
