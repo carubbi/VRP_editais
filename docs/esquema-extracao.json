@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Saída de extração do Ensaio 2",
+  "description": "Esquema comum aos dois braços de extração e aos editais em português e inglês.",
+  "type": "object",
+  "required": [
+    "título",
+    "órgão financiador",
+    "prazo de inscrição",
+    "área de conhecimento",
+    "valor do auxílio (ou bolsa)",
+    "valor do financiamento"
+  ],
+  "properties": {
+    "título": {
+      "$ref": "#/$defs/campoTextual"
+    },
+    "órgão financiador": {
+      "$ref": "#/$defs/campoTextual"
+    },
+    "prazo de inscrição": {
+      "$ref": "#/$defs/campoPrazo"
+    },
+    "área de conhecimento": {
+      "$ref": "#/$defs/campoTextual"
+    },
+    "valor do auxílio (ou bolsa)": {
+      "$ref": "#/$defs/campoAuxilio"
+    },
+    "valor do financiamento": {
+      "$ref": "#/$defs/campoFinanciamento"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "campoTextual": {
+      "$ref": "#/$defs/campo",
+      "properties": {
+        "valores": {
+          "items": {
+            "$ref": "#/$defs/item",
+            "properties": {
+              "valor": {
+                "$ref": "#/$defs/texto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "campoPrazo": {
+      "$ref": "#/$defs/campo",
+      "properties": {
+        "valores": {
+          "items": {
+            "$ref": "#/$defs/item",
+            "properties": {
+              "valor": {
+                "$ref": "#/$defs/prazo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "campoAuxilio": {
+      "$ref": "#/$defs/campo",
+      "properties": {
+        "valores": {
+          "items": {
+            "$ref": "#/$defs/item",
+            "properties": {
+              "valor": {
+                "$ref": "#/$defs/auxilio"
+              }
+            }
+          }
+        }
+      }
+    },
+    "campoFinanciamento": {
+      "$ref": "#/$defs/campo",
+      "properties": {
+        "valores": {
+          "items": {
+            "$ref": "#/$defs/item",
+            "properties": {
+              "valor": {
+                "$ref": "#/$defs/financiamento"
+              }
+            }
+          }
+        }
+      }
+    },
+    "campo": {
+      "type": "object",
+      "required": [
+        "estado",
+        "valores"
+      ],
+      "properties": {
+        "estado": {
+          "enum": [
+            "encontrado",
+            "sem_evidencia_no_contexto",
+            "conflito"
+          ]
+        },
+        "valores": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "estado": {
+                "const": "sem_evidencia_no_contexto"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valores": {
+                "maxItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "estado": {
+                "const": "encontrado"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valores": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "estado": {
+                "const": "conflito"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "valores": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "valor",
+        "evidencias"
+      ],
+      "properties": {
+        "valor": {},
+        "evidencias": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidencia"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidencia": {
+      "type": "object",
+      "required": [
+        "id_bloco",
+        "trecho"
+      ],
+      "properties": {
+        "id_bloco": {
+          "$ref": "#/$defs/texto"
+        },
+        "trecho": {
+          "$ref": "#/$defs/texto"
+        }
+      },
+      "additionalProperties": false
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "textoOpcional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "prazo": {
+      "type": "object",
+      "required": [
+        "data",
+        "hora",
+        "fuso",
+        "etapa",
+        "modalidade"
+      ],
+      "properties": {
+        "data": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "hora": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$"
+        },
+        "fuso": {
+          "$ref": "#/$defs/textoOpcional"
+        },
+        "etapa": {
+          "$ref": "#/$defs/textoOpcional"
+        },
+        "modalidade": {
+          "$ref": "#/$defs/textoOpcional"
+        }
+      },
+      "additionalProperties": false
+    },
+    "auxilio": {
+      "$ref": "#/$defs/montante",
+      "required": [
+        "unidade",
+        "modalidade",
+        "periodicidade"
+      ],
+      "properties": {
+        "unidade": {
+          "enum": [
+            "por_projeto",
+            "por_bolsista"
+          ]
+        },
+        "modalidade": {
+          "$ref": "#/$defs/textoOpcional"
+        },
+        "periodicidade": {
+          "$ref": "#/$defs/textoOpcional"
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "financiamento": {
+      "$ref": "#/$defs/montante",
+      "unevaluatedProperties": false
+    },
+    "montante": {
+      "type": "object",
+      "required": [
+        "tipo",
+        "montante",
+        "minimo",
+        "maximo",
+        "moeda",
+        "estimado"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "quantia",
+            "teto",
+            "piso",
+            "faixa"
+          ]
+        },
+        "montante": {
+          "$ref": "#/$defs/decimalOpcional"
+        },
+        "minimo": {
+          "$ref": "#/$defs/decimalOpcional"
+        },
+        "maximo": {
+          "$ref": "#/$defs/decimalOpcional"
+        },
+        "moeda": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{3}$"
+        },
+        "estimado": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Verdadeiro quando a fonte indicar estimativa. Falso quando indicar valor definitivo. Nulo quando a fonte omitir esse qualificador."
+        }
+      },
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "faixa"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "montante": {
+            "const": null
+          }
+        },
+        "anyOf": [
+          {
+            "properties": {
+              "minimo": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "properties": {
+              "maximo": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "montante": {
+            "type": "string"
+          },
+          "minimo": {
+            "const": null
+          },
+          "maximo": {
+            "const": null
+          }
+        }
+      }
+    },
+    "decimalOpcional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+    }
+  }
+}
